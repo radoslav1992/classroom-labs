@@ -1,0 +1,65 @@
+---
+// Every lab in one table, the way a timetable reads: the lab, what students do, the grades, where to start and
+// the teachers page. All links are the lab's canonical URLs (src/lib/labs.mjs).
+import { groups } from '../lib/labs.mjs';
+---
+<table>
+  <caption class="visually-hidden">The nine labs, with grades, starting points and teachers pages</caption>
+  <thead>
+    <tr><th scope="col">Lab</th><th scope="col">What students do</th><th scope="col">Grades</th><th scope="col">Start with</th><th scope="col">For teachers</th></tr>
+  </thead>
+  {groups.map(group => (
+    <tbody id={group.id}>
+      {group.labs.map(lab => (
+        <tr id={`lab-${lab.id}`} style={`--lab:${lab.color};--tint:${lab.tint}`}>
+          <th scope="row">
+            <h3><a href={lab.url} data-lab={lab.id}>{lab.name}</a></h3>
+            <span class="subject">{lab.subject}</span>
+          </th>
+          <td class="does">{lab.does}</td>
+          <td class="grades">{lab.grades}</td>
+          <td class="tools">
+            {lab.tools.length > 0 ? (
+              <ul>{lab.tools.map(tool => <li><a href={tool.url} data-lab={lab.id}>{tool.name}</a></li>)}</ul>
+            ) : <a href={lab.url} data-lab={lab.id}>Open {lab.name}</a>}
+          </td>
+          <td class="teach">
+            {lab.teachersUrl && <a href={lab.teachersUrl} data-lab={lab.id}>Teachers page<span class="visually-hidden">: {lab.name}</span></a>}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  ))}
+</table>
+
+<style>
+  table { width: 100%; border-collapse: collapse; }
+  thead th { padding: 0 24px 10px 0; font-weight: 700; text-align: left; border-bottom: 3px solid var(--ink); }
+  th, td { vertical-align: top; }
+  tbody th, td { padding: 20px 28px 20px 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--line); }
+  tbody th { width: 18%; padding-left: 26px; border-left: 14px solid var(--lab); }
+  thead th:first-child { padding-left: 40px; }
+  h3 { font-size: 1.95rem; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a:hover { text-decoration: underline; text-decoration-thickness: .07em; }
+  .subject { display: block; margin-top: 4px; color: var(--muted); }
+  .does { width: 28%; }
+  .grades { width: 11%; }
+  .tools ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 24px; }
+  .tools li { margin: 0; break-inside: avoid; }
+  .tools a, .teach a { display: inline-block; padding: 3px 0; }
+  td.teach { width: 10%; padding-right: 0; }
+  @media (prefers-color-scheme: dark) { tbody th { border-left-color: var(--tint); } }
+  @media (max-width: 960px) {
+    table, tbody, tr, th, td { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tbody tr { padding: 22px 0 22px 20px; border-left: 12px solid var(--lab); margin-bottom: 26px; }
+    tbody th, td.does, td.grades, td.tools, td.teach { width: auto; padding: 0; border: 0; }
+    td { margin-top: 10px; }
+    td:empty { display: none; }
+    .grades { font-weight: 700; }
+    .tools a, .teach a { min-height: 44px; display: inline-flex; align-items: center; padding: 0; }
+    .teach a { font-weight: 700; }
+    @media (prefers-color-scheme: dark) { tbody tr { border-left-color: var(--tint); } }
+  }
+</style>

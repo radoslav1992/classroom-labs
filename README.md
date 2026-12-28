@@ -61,7 +61,7 @@ npx wrangler dev
 every token passes.
 
 After changing titles, descriptions or the lab list: `npm run build && npm run llms && npm run build` (regenerates
-`public/llms.txt`). After changing the look of the card or the labs: `npm run og-image` (Playwright, not a
+`public/llms.txt`). After changing the charts or the share card: `npm run charts` and `npm run og-image` (Playwright, not a
 dependency; see the script).
 
 ### Build settings (`.env.example`)
@@ -159,14 +159,25 @@ npx wrangler d1 execute classroom-labs --remote --command "DELETE FROM signups W
 
 To see what is held first, use `SELECT * FROM signups WHERE email = lower('teacher@example.org')`.
 
+## Design
+
+The hub is a classroom wall: two colors of paint, a wooden picture rail, and one pull-down chart for each lab.
+
+- `src/components/WallChart.astro`: a chart (roller, sheet, caption, pull ring). The whole chart is one link to the
+  lab. The sheets roll down once on load and give a little when pointed at; both are off under reduced motion.
+- `scripts/charts.mjs` (`npm run charts`): draws the nine charts into `src/assets/charts/`. Nothing is sketched by
+  hand: the ball bounces under gravity, the stem section is a Voronoi diagram, the stars around Orion are catalogue
+  positions (`scripts/data/orion-field.json`, from d3-celestial, BSD-3-Clause, © Olaf Frohn), the geometry chart is
+  Euclid's proof of the Pythagorean theorem. Change a number and run it again.
+- `src/components/LabTable.astro`: every lab in one table, for a teacher choosing by grade and topic.
+
 ## Fonts
 
-Headings are Fraunces (700) and text is Atkinson Hyperlegible, from Google Fonts with `display=swap`. `global.css`
-defines local fallback faces with `size-adjust` so text keeps its line breaks when the web fonts arrive: Arial for
-Atkinson Hyperlegible (98.5% regular, 98.9% italic, 99.6% bold) and Georgia (96.8%) or Times New Roman (115.6%) for
-Fraunces. The values are the web font's width divided by the local font's, measured in Chromium on this site's
-own headings and text, against Liberation Sans and Liberation Serif (Arial's and Times New Roman's widths) and
-Gelasio (Georgia's widths). If a font or a weight changes, measure again.
+Sofia Sans, with Sofia Sans Extra Condensed for headings (SIL Open Font License), served from `public/fonts/`.
+`global.css` defines local fallback faces with `size-adjust` so text keeps its line breaks when the web fonts
+arrive: Arial at 95.4% (regular) and 90.2% (bold), and Arial Bold at 63.3% for headings. The values are the web font's
+width divided by the local font's, measured in Chromium on this site's own headings and text against Liberation Sans,
+which has Arial's widths. If a font or a weight changes, measure again.
 
 ## Headers
 

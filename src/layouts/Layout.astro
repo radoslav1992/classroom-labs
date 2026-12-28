@@ -51,7 +51,7 @@ if (crumbs.length) {
 }
 data.push(...structured);
 
-const navItems = [['Labs', '/#labs'], ['For teachers', '/teachers/'], ['About', '/about/']];
+const navItems = [['Labs', '/#labs'], ['For teachers', '/teachers/'], ['Teacher plan', '/#teacher-plan'], ['About', '/about/']];
 ---
 <!doctype html>
 <html lang="en">
@@ -63,8 +63,8 @@ const navItems = [['Labs', '/#labs'], ['For teachers', '/teachers/'], ['About', 
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141a17" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#c6dbd5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#29433d" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
@@ -75,14 +75,13 @@ const navItems = [['Labs', '/#labs'], ['For teachers', '/teachers/'], ['About', 
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Classroom Labs: tiles for nine free labs in science, math, spreadsheets, coding and reading" />
+    <meta property="og:image:alt" content="Classroom Labs: a classroom wall hung with nine charts, one for each free lab" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:wght@700&display=swap" />
+    <link rel="preload" href="/fonts/sofia-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     {data.map(item => <script type="application/ld+json" set:html={jsonLd(item)} />)}
     {turnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
     {gaId && (
@@ -98,28 +97,29 @@ const navItems = [['Labs', '/#labs'], ['For teachers', '/teachers/'], ['About', 
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="header">
-      <a class="brand" href="/" aria-label={`${site.name} home`}>
-        <Logo />
-        <span>{site.name}</span>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        {navItems.map(([name, url]) => <a href={url} aria-current={nav === name ? 'page' : undefined}>{name}</a>)}
-        <a class="nav-plan" href="/#teacher-plan">Teacher plan</a>
-      </nav>
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${site.name} home`}>
+          <Logo />
+          <span>{site.name}</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          {navItems.map(([name, url]) => <a href={url} aria-current={nav === name ? 'page' : undefined}>{name}</a>)}
+        </nav>
+      </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="footer">
-      <div class="footer-grid">
+      <div class="wrap">
         <div>
-          <a href="/" class="brand"><Logo size={30} /><span>{site.name}</span></a>
-          <p class="footer-tagline">{site.tagline} Free to use, with no sign-up.</p>
+          <a href="/" class="brand"><Logo size={32} /><span>{site.name}</span></a>
+          <p>{site.tagline} Free to use, with no sign-up. Made by one independent maker.{contactEmail && <Fragment> Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</Fragment>}</p>
         </div>
         <nav aria-labelledby="footer-labs">
           <h2 id="footer-labs">The labs</h2>
-          <ul>{labs.map(lab => <li><a href={lab.url} data-lab={lab.id}>{lab.name}</a></li>)}</ul>
+          <ul class="labs">{labs.map(lab => <li><a href={lab.url} data-lab={lab.id}>{lab.name}</a></li>)}</ul>
         </nav>
         <nav aria-labelledby="footer-site">
-          <h2 id="footer-site">Classroom Labs</h2>
+          <h2 id="footer-site">This site</h2>
           <ul>
             <li><a href="/teachers/">For teachers</a></li>
             <li><a href="/#teacher-plan">Teacher plan</a></li>
@@ -130,7 +130,6 @@ const navItems = [['Labs', '/#labs'], ['For teachers', '/teachers/'], ['About', 
           </ul>
         </nav>
       </div>
-      <p class="footer-bottom">Made by one independent maker.{contactEmail && <Fragment> Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</Fragment>}</p>
     </footer>
     {gaId && <ConsentBanner />}
     <script>

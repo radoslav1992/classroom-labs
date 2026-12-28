@@ -1,12 +1,16 @@
 ---
-// The Classroom Labs mark: four tiles in lab colors, like the panes of a classroom window.
+// The Classroom Labs mark: a pull-down wall chart, four panes in lab colors.
 interface Props { size?: number }
 const { size = 36 } = Astro.props;
 ---
 <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-  <rect x="1" y="1" width="38" height="38" rx="9" fill="#22433a" />
-  <rect x="7" y="7" width="12" height="12" rx="3" fill="#f0b429" />
-  <rect x="21" y="7" width="12" height="12" rx="3" fill="#e1edf6" />
-  <rect x="7" y="21" width="12" height="12" rx="3" fill="#f6e7db" />
-  <rect x="21" y="21" width="12" height="12" rx="3" fill="#e4f1e4" />
+  <rect x="2" y="3" width="36" height="5" fill="#12352f" class="logo-rod" />
+  <path fill="#fff" d="M5 8h30v23H5z" />
+  <path fill="#0b4fb3" d="M7 8h12.500v10H7z" /><path fill="#ffcb2e" d="M20.500 8H33v10H20.500z" />
+  <path fill="#d3271d" d="M7 19h12.500v10H7z" /><path fill="#0b8a68" d="M20.500 19H33v10H20.500z" />
+  <rect x="4" y="31" width="32" height="3" fill="#12352f" class="logo-rod" />
+  <circle cx="20" cy="36.500" r="2" fill="none" stroke="#12352f" stroke-width="1.500" class="logo-ring" />
 </svg>
+<style>
+  @media (prefers-color-scheme: dark) { .logo-rod { fill: #e8f1ee; } .logo-ring { stroke: #e8f1ee; } }
+</style>

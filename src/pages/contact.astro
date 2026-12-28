@@ -7,8 +7,8 @@ import { contactEmail } from '../lib/env';
   description="How to contact Classroom Labs: questions about the free labs, corrections, ideas for the teacher plan, and requests to delete a waitlist signup."
   crumbs={[['Contact']]}
 >
-  <div class="wrap">
-    <div class="page-intro prose">
+  <div class="masthead">
+    <div class="wrap">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Contact</span></nav>
       <h1>Contact</h1>
       {contactEmail ? (
@@ -16,6 +16,11 @@ import { contactEmail } from '../lib/env';
       ) : (
         <p class="lede">The contact address for Classroom Labs is being set up and will appear here.</p>
       )}
+    </div>
+  </div>
+  <div class="rail"></div>
+  <div class="wrap">
+    <div class="prose">
       <p>Good reasons to write:</p>
       <ul>
         <li>a question about using a lab in class</li>
