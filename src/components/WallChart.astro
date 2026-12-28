@@ -1,0 +1,51 @@
+---
+// A pull-down classroom chart: a roller, a sheet with the lab's drawing (scripts/charts.mjs) and a pull ring.
+// The whole chart is one link to the lab. Hover or focus tugs the sheet down a little.
+import type { Lab } from '../lib/labs.mjs';
+
+interface Props { lab: Lab; order?: number }
+const { lab, order = 0 } = Astro.props;
+const drawings = import.meta.glob('../assets/charts/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const drawing = drawings[`../assets/charts/${lab.id}.svg`].replace('xMidYMid', lab.id === 'spreadsheets' ? 'xMinYMin' : 'xMidYMid');
+const wide = ['chemistry', 'spreadsheets', 'reading'].includes(lab.id);
+const audience = lab.grades ? `, ${lab.grades.charAt(0).toLowerCase()}${lab.grades.slice(1)}`.replace(/grades (\S+)/, 'grades\u00a0$1').replace('–', '\u2060–\u2060') : '';
+---
+<li class:list={['chart', { wide }]} style={`--n:${order}`}>
+  <a href={lab.url} data-lab={lab.id}>
+    <span class="roller" aria-hidden="true"></span>
+    <span class="hang">
+      <span class="sheet">
+        <span class="art" set:html={drawing} />
+        <span class="caption"><span class="name">{lab.name}</span> <span class="for">{lab.subject}{audience}</span></span>
+        <span class="rod" aria-hidden="true"></span>
+        <svg class="pull" viewBox="0 0 16 26" width="16" height="26" aria-hidden="true"><path d="M8 0v12" stroke="#fff" stroke-width="2" /><circle cx="8" cy="18" r="6" fill="none" stroke="#fff" stroke-width="3" /></svg>
+      </span>
+    </span>
+  </a>
+</li>
+
+<style>
+  .chart { margin: 0; min-width: 0; }
+  .chart.wide { grid-column: span 2; }
+  a { position: relative; display: flex; flex-direction: column; height: 100%; color: #000; text-decoration: none; }
+  a:focus-visible { outline-offset: 6px; }
+  .roller { position: relative; z-index: 1; height: 13px; margin: 0 -7px; border-radius: 2px; background: linear-gradient(#5b6b67, #20302d 45%, #0d1b18); box-shadow: 0 3px 4px rgba(0, 25, 20, .3); }
+  /* Clips only at the top edge, where the sheet comes out of the roller. */
+  .hang { display: block; flex: 1; clip-path: inset(0 -30px -60px -30px); }
+  .sheet { position: relative; display: flex; flex-direction: column; height: 100%; padding: 22px 8px 0; background: #fff; box-shadow: 3px 7px 12px rgba(0, 25, 20, .3); transform: translateY(-14px); transition: transform .45s cubic-bezier(.3, 1.7, .5, 1); animation: pull-down 1s cubic-bezier(.3, 1.25, .5, 1) backwards; animation-delay: calc(var(--n) * 70ms + 80ms); }
+  @keyframes pull-down { from { transform: translateY(-104%); } }
+  a:hover .sheet, a:focus-visible .sheet { transform: translateY(0); }
+  .art { display: block; aspect-ratio: 300 / 360; overflow: hidden; }
+  .wide .art { aspect-ratio: auto; flex: 1; min-height: 0; position: relative; }
+  .art :global(svg) { display: block; width: 100%; height: 100%; }
+  .wide .art :global(svg) { position: absolute; inset: 0; }
+  .caption { display: block; padding: 10px 2px 14px; }
+  .name { display: block; font: 800 1.72rem/1 var(--font-display); }
+  .for { display: block; margin-top: 4px; font-size: .97rem; line-height: 1.25; color: #333; }
+  .rod { flex: none; height: 9px; margin: auto -13px 0; border-radius: 2px; background: linear-gradient(#3a4a46, #0d1b18); }
+  .pull { position: absolute; left: 50%; top: 100%; margin-left: -8px; }
+  a:hover .name { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .12em; }
+  @media (prefers-reduced-motion: reduce) { .sheet { animation: none; transition: none; } }
+  @media (max-width: 1040px) { .wide .art { aspect-ratio: 620 / 360; flex: none; } }
+  @media (max-width: 660px) { .name { font-size: 1.5rem; } .for { font-size: .92rem; } }
+</style>

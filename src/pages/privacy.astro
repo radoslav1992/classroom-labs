@@ -8,12 +8,15 @@ import { contactEmail, gaId } from '../lib/env';
   description="How Classroom Labs handles data: no accounts, no student data, what the teacher plan waitlist stores and why, Cloudflare as processor, 12-month deletion."
   crumbs={[['Privacy policy']]}
 >
-  <div class="wrap">
-    <div class="page-intro">
+  <div class="masthead">
+    <div class="wrap">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Privacy policy</span></nav>
       <h1>Privacy policy</h1>
       <p class="lede">The short version: there are no accounts, we collect no student data, and the only personal data we keep is what a teacher chooses to send us on the teacher plan waitlist.</p>
     </div>
+  </div>
+  <div class="rail"></div>
+  <div class="wrap">
     <div class="prose">
       <h2 id="this-site">This site</h2>
       <p>Classroom Labs (classroomlabs.org) is run by one independent maker. You can read every page without an account, and the site shows no ads.</p>
@@ -24,7 +27,7 @@ import { contactEmail, gaId } from '../lib/env';
       ) : (
         <p>This site does not use analytics or advertising cookies.</p>
       )}
-      <p>Fonts are loaded from Google Fonts, so your browser asks Google’s servers for them, which shares your IP address with Google.</p>
+      <p>Fonts are served from this site, so your browser does not contact a font service.</p>
 
       <h2 id="waitlist">The teacher plan waitlist</h2>
       <p>The teacher plan waitlist form appears on this site and on the teachers pages of several labs. All of these forms send their answers to this site.</p>

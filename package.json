@@ -13,6 +13,7 @@
     "test": "vitest run",
     "check": "node scripts/check-build.mjs",
     "typecheck": "astro check && tsc -p tsconfig.worker.json --noEmit",
+    "charts": "node scripts/charts.mjs",
     "og-image": "node scripts/og-image.mjs",
     "llms": "node scripts/llms.mjs",
     "db:migrate:local": "wrangler d1 migrations apply classroom-labs --local",
